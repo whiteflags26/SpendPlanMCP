@@ -1,0 +1,269 @@
+/* Minimal Custom Styles for Lux Theme */
+
+body {
+    overflow: hidden;
+    background-color: #f5f5f5;
+}
+
+/* Login Screen */
+.login-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-container {
+    background: white;
+    padding: 3rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 100%;
+}
+
+/* Main container layout */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 56px); /* Reduced from 80px for narrower navbar */
+    padding: 0;
+}
+
+.main-container .row {
+    flex: 1;
+    min-height: 0;
+}
+
+.main-container .col-12 {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Navbar - gray background extends full width */
+.navbar {
+    background-color: #f5f5f5 !important;
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Navbar wrapper to match chat container width */
+.navbar-wrapper {
+    max-width: 1400px; /* Increased from 900px */
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem; /* Reduced from 1.5rem for narrower height */
+    background-color: #ffffff;
+    border-left: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+    border-top: 1px solid #e0e0e0;
+    border-bottom: none;
+}
+
+/* Chat container with max width and centered */
+#chatContainer {
+    background-color: #f5f5f5;
+    max-height: calc(100vh - 200px); /* Adjusted for narrower bars */
+    padding: 0;
+    margin: 0;
+}
+
+/* Chat content wrapper - matches other containers */
+.chat-content-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    background-color: white;
+    border-left: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+    border-top: 1px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 1rem;
+    min-height: 100%;
+}
+
+/* Chat Messages */
+#chatMessages {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Message Container */
+.message {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 70%;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* User messages on the left */
+.message.user {
+    align-self: flex-start;
+}
+
+/* Assistant messages on the right */
+.message.assistant {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+/* System messages centered */
+.message.system {
+    align-self: center;
+    max-width: 80%;
+}
+
+/* Avatar Styles */
+.avatar-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--bs-body-color);
+}
+
+.avatar-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* System message icon color */
+.message.system .avatar-icon {
+    color: #000;
+}
+
+/* Message Bubble */
+.message-bubble {
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.message.user .message-bubble {
+    background-color: var(--bs-light);
+    border: 1px solid var(--bs-gray-300);
+}
+
+.message.assistant .message-bubble {
+    background-color: var(--bs-primary);
+    color: white;
+}
+
+.message.system .message-bubble {
+    background-color: #ffffff;
+    border: 2px solid #000;
+    color: #000;
+    text-align: center;
+    font-weight: 500;
+}
+
+.message.error .message-bubble {
+    background-color: var(--bs-danger-bg-subtle);
+    border: 1px solid var(--bs-danger-border-subtle);
+    color: var(--bs-danger-text-emphasis);
+}
+
+/* Typing Indicator */
+#typingIndicator {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.typing-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--bs-light);
+    border-radius: 1rem;
+    border: 1px solid var(--bs-gray-300);
+}
+
+.typing-dots .thinking-text {
+    font-size: 0.9rem;
+    color: var(--bs-secondary);
+    font-style: italic;
+}
+
+/* Textarea Auto-resize */
+#messageInput {
+    min-height: 38px;
+    transition: height 0.1s ease;
+}
+
+/* Input area container - gray background extends full width */
+.input-area-container {
+    background-color: #f5f5f5;
+    padding: 0;
+    border-top: none;
+    margin: 0;
+}
+
+/* Input wrapper to match chat container width */
+.input-wrapper {
+    max-width: 1400px; /* Increased from 900px */
+    margin: 0 auto;
+    padding: 0.75rem 1rem; /* Reduced from 1.5rem for narrower height */
+    background-color: #ffffff;
+    border-left: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+    border-top: 1px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Scrollbar Styling */
+#chatContainer::-webkit-scrollbar {
+    width: 6px;
+}
+
+#chatContainer::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#chatContainer::-webkit-scrollbar-thumb {
+    background: var(--bs-gray-400);
+    border-radius: 3px;
+}
+
+#chatContainer::-webkit-scrollbar-thumb:hover {
+    background: var(--bs-gray-500);
+}
+
+/* Code formatting in messages */
+.message-bubble code {
+    background-color: rgba(0, 0, 0, 0.1);
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+.message.assistant .message-bubble code {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Connection Status Badge */
+#connectionStatus {
+    font-size: 0.875rem;
+}
+

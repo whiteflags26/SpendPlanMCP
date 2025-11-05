@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OAuth2 Redirect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .loading {
+            text-align: center;
+        }
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid white;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading">
+        <div class="spinner"></div>
+        <p>Completing authentication...</p>
+    </div>
+    <script>
+        // This page handles the OAuth2 redirect from Auth0
+        // Store the callback URL in sessionStorage so the main page can process it
+        (function() {
+            try {
+                const fullCallbackUrl = window.location.href;
+                console.log('OAuth redirect page loaded with URL:', fullCallbackUrl);
+                
+                const urlParams = new URLSearchParams(window.location.search);
+                const code = urlParams.get('code');
+                const state = urlParams.get('state');
+                const error = urlParams.get('error');
+                
+                if (error) {
+                    console.error('OAuth error:', error);
+                    sessionStorage.setItem('auth_error', error);
+                    window.location.replace('/');
+                } else if (code && state) {
+                    console.log('Storing callback URL in sessionStorage');
+                    // Store the full callback URL so Auth0 SDK can process it
+                    sessionStorage.setItem('auth_callback_url', fullCallbackUrl);
+                    // Redirect to root
+                    window.location.replace('/');
+                } else {
+                    console.warn('No valid OAuth params found');
+                    window.location.replace('/');
+                }
+            } catch (e) {
+                console.error('Error in redirect handler:', e);
+                window.location.replace('/');
+            }
+        })();
+    </script>
+</body>
+</html>
